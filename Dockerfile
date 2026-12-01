@@ -84,7 +84,7 @@ RUN if [ "${TESTS:-true}" = true ]; then \
     ; \
     fi
 WORKDIR /
-RUN rm -rf /usr/local/lib/
+RUN rm -rf /usr/local/lib/ /usr/local/go
 # Debian's pip is modded to install to /usr/local by default.
 RUN pip3 install --break-system-packages \
     python-a2s==${PYTHON_A2S_VERSION} \
