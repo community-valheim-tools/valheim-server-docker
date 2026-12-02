@@ -76,7 +76,17 @@ jobs:
 
       - name: Run container with ${{ matrix.config.name }} settings
         run: |
-          docker run -d --rm \
+          # Docker 29.4.2 (shipped on ubuntu-26.04 runners) blocks socketcall,
+          # which 32-bit SteamCMD needs for all networking, so the server never
+          # downloads (moby/moby#52506, actions/runner-images#14790). Use
+          # Docker's fixed 29.4.3 default profile on that version only.
+          seccomp_opt=()
+          if [ "$(docker version -f '{{.Server.Version}}')" = 29.4.2 ]; then
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/seccomp.json" \
+              https://raw.githubusercontent.com/moby/moby/docker-v29.4.3/vendor/github.com/moby/profiles/seccomp/default.json
+            seccomp_opt=(--security-opt "seccomp=$RUNNER_TEMP/seccomp.json")
+          fi
+          docker run -d --rm "${seccomp_opt[@]}" \
             --name valheim-test-${{ matrix.config.name }} \
             --cap-add=sys_nice \
             --stop-timeout 120 \
