@@ -78,6 +78,23 @@ test_bepinex_loadable_sync() {
     return $rc
 }
 
+# Print the tail of a supervisor program's stdout/stderr logs. Reads the
+# AUTO log files directly because `supervisorctl tail` relays them over
+# XML-RPC, which rejects SteamCMD's progress-bar control characters with an
+# ExpatError instead of showing the log. Carriage returns become newlines
+# and other non-printables are dropped so progress output stays readable.
+dump_program_log() {
+    local program=$1 bytes=$2 title=$3 log
+    echo "$title"
+    echo "${title//?/=}"
+    for log in /var/log/supervisor/"$program"-std{out,err}---supervisor-*.log; do
+        [ -s "$log" ] || continue
+        echo "--- ${log##*/}"
+        tail -c "$bytes" "$log" | tr '\r' '\n' | tr -cd '\11\12\40-\176'
+        echo
+    done
+}
+
 main() {
     timeout=900
     echo "Running tests..."
@@ -90,13 +107,9 @@ main() {
             /usr/local/bin/supervisorctl status
             echo
             if [ "$(/usr/local/bin/supervisorctl status valheim-server | awk '{print $2}')" != "STOPPED" ]; then
-                echo "Server Log: Last 200 Bytes"
-                echo "=========================="
-                /usr/local/bin/supervisorctl tail -200 valheim-server
+                dump_program_log valheim-server 200 "Server Log: Last 200 Bytes"
             else
-                echo "Updater Log: Last 200 Bytes"
-                echo "==========================="
-                /usr/local/bin/supervisorctl tail -200 valheim-updater
+                dump_program_log valheim-updater 200 "Updater Log: Last 200 Bytes"
             fi
             echo
         fi
@@ -109,12 +122,8 @@ main() {
         if [ $((current_time - start_time)) -ge $timeout ]; then
             echo "Server did not start listening on UDP port $SERVER_QUERY_PORT within $timeout seconds"
             echo "Dumping logs and exiting..."
-            echo "Updater Log: Last 4096 Bytes"
-            echo "============================"
-            /usr/local/bin/supervisorctl tail -4096 valheim-updater
-            echo "Server Log: Last 4096 Bytes"
-            echo "==========================="
-            /usr/local/bin/supervisorctl tail -4096 valheim-server
+            dump_program_log valheim-updater 4096 "Updater Log: Last 4096 Bytes"
+            dump_program_log valheim-server 4096 "Server Log: Last 4096 Bytes"
             exit 1
         fi
     done
