@@ -156,9 +156,9 @@ Without it you will see a message `Warning: failed to set thread priority` in th
 | `PERMISSIONS_UMASK`         | `022`                    | [Umask](https://en.wikipedia.org/wiki/Umask) to use for backups, config files and directories                                                                                                                                                                                          |
 | `STEAMCMD_ARGS`             | `validate`               | Additional steamcmd CLI arguments                                                                                                                                                                                                                                                      |
 | `PUBLIC_TEST`               | `false`                  | Run the Public Test Beta version of Valheim server. Note that this simply extends existing `STEAMCMD_ARGS` by adding the appropriate beta flags to it.                                                                                                                                 |
-| `VALHEIM_PLUS`              | `false`                  | Whether [ValheimPlus](https://github.com/valheimPlus/ValheimPlus) mod should be loaded (config in `/config/valheimplus`, additional plugins in `/config/valheimplus/plugins`, patchers in `/config/valheimplus/patchers`). Can not be used together with `BEPINEX`.                    |
+| `VALHEIM_PLUS`              | `false`                  | Whether [ValheimPlus](https://github.com/Grantapher/ValheimPlus) mod should be loaded (config in `/config/valheimplus`, additional plugins in `/config/valheimplus/plugins`, patchers in `/config/valheimplus/patchers`). Can not be used together with `BEPINEX`.                    |
 | `VALHEIM_PLUS_REPO`         | `Grantapher/ValheimPlus` | Which ValheimPlus Github repo to use. Useful for switching to forks.                                                                                                                                                                                                                   |
-| `VALHEIM_PLUS_RELEASE`      | `latest`                 | Which version of [ValheimPlus](https://github.com/valheimPlus/ValheimPlus) to download. Will default to latest available. To specify a specific tag set to `tags/0.9.9.8`                                                                                                              |
+| `VALHEIM_PLUS_RELEASE`      | `latest`                 | Which version of [ValheimPlus](https://github.com/Grantapher/ValheimPlus) to download. Will default to latest available. To specify a specific tag set to `tags/0.9.9.8`                                                                                                              |
 | `BEPINEX`                   | `false`                  | Whether [BepInExPack Valheim](https://valheim.thunderstore.io/package/denikson/BepInExPack_Valheim/) mod should be loaded (config in `/config/bepinex`, plugins in `/config/bepinex/plugins`, patchers in `/config/bepinex/patchers`). Can not be used together with `VALHEIM_PLUS`.   |
 | `SUPERVISOR_HTTP`           | `false`                  | Turn on supervisor's http server                                                                                                                                                                                                                                                       |
 | `SUPERVISOR_HTTP_PORT`      | `9001`                   | Set supervisor's http server port                                                                                                                                                                                                                                                      |
@@ -234,7 +234,7 @@ Sends a Discord message whenever a player spawns
 
 See [Notify on Discord](#notify-on-discord) below for proper quoting in env and compose files.
 
-If you are running ValheimPlus and this filter triggers twice, check [this ValheimPlus issue](https://github.com/valheimPlus/ValheimPlus/issues/318).
+If you are running ValheimPlus and this filter triggers twice, check [this ValheimPlus issue](https://github.com/Grantapher/ValheimPlus/issues/318).
 The cause is a misconfigured `BepInEx.cfg` that causes all log lines to be duplicated.
 
 ## Event hooks
@@ -766,7 +766,7 @@ See [Mod config from Environment Variables](#mod-config-from-environment-variabl
 |----------|----------|
 | `VALHEIM_PLUS` | `true` |
 
-[ValheimPlus](https://github.com/valheimPlus/ValheimPlus) is a popular Valheim mod based on BepInEx.
+[ValheimPlus](https://github.com/Grantapher/ValheimPlus) is a popular Valheim mod based on BepInEx.
 It has been incorporated into this container. To enable V+ provide the env variable `VALHEIM_PLUS=true`. This can not be specified together with `BEPINEX=true`.
 Upon first start V+ will create a new directory `/config/valheimplus` where its config files are located.
 As a user you are mainly concerned with the values in `/config/valheimplus/valheim_plus.cfg`.
